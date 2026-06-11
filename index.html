@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#eef2f6}
+  /* bars render at static inline width */
+  /* ---- responsive: inline styles paint first; these override only on narrow screens ---- */
+  @media (max-width: 880px){
+    .page{padding:22px 16px 18px !important}
+    .hdr{flex-direction:column !important;align-items:flex-start !important;gap:16px !important}
+    .hdr-right{align-items:flex-start !important;text-align:left !important}
+    .kpis{grid-template-columns:1fr 1fr !important}
+    .kpis4{grid-template-columns:1fr 1fr !important}
+    .hero{grid-column:1 / -1 !important}
+    .row3{grid-template-columns:1fr !important}
+    .row2{grid-template-columns:1fr !important}
+    .h1{font-size:25px !important;line-height:1.18 !important}
+    .h2{font-size:21px !important}
+  }
+  @media (max-width: 560px){
+    .page{padding:16px 12px 16px !important}
+    .dwrap{flex-direction:column !important;align-items:flex-start !important;gap:16px !important}
+    .bars > div{grid-template-columns:1fr auto !important;row-gap:5px !important;height:auto !important}
+    .bars > div > span:first-child{grid-column:1 / -1 !important}
+    .h1{font-size:22px !important}
+  }
+</style>
+</helmet>
+<div class="page" style="background:#eef2f6;min-height:100vh;padding:30px 32px 24px;font-family:'IBM Plex Sans',sans-serif;color:#16243a">
+  <div style="max-width:1360px;margin:0 auto">
+
+    <!-- HEADER -->
+    <header class="hdr" style="display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding-bottom:22px;border-bottom:2px solid #d9e1ea;margin-bottom:24px">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+          <span style="width:30px;height:4px;background:#e0871c;border-radius:2px;display:block"></span>
+          <span style="font-family:'IBM Plex Sans';font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#e0871c">Análise Geográfica</span>
+        </div>
+        <h1 class="h1" style="font-family:'Archivo';font-size:30px;font-weight:800;letter-spacing:-.01em;color:#102742;line-height:1.12">Base de Leads — Análise Geográfica por Cidade e DDD</h1>
+        <p style="font-size:15px;color:#5d6b7e;margin-top:9px;font-weight:500">4 fontes consolidadas · 3.330 leads · Junho/2026</p>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0;padding-bottom:2px">
+        <div style="background:#102742;border-radius:9px;padding:11px 16px;display:flex;align-items:center;box-shadow:0 3px 10px rgba(16,39,66,.18)">
+          <img src="assets/logo-360.png" alt="360" style="height:22px;display:block"/>
+        </div>
+        <div style="text-align:right">
+          <div style="font-family:'Archivo';font-size:12px;font-weight:700;color:#102742;letter-spacing:.04em">RMSP · ESTADO DE SP</div>
+          <div style="font-size:11px;color:#8593a3;margin-top:3px">Relatório gerado em Jun/2026</div>
+        </div>
+      </div>
+    </header>
+
+    <!-- KPI ROW -->
+    <div style="display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr;gap:16px;margin-bottom:20px">
+      <!-- hero -->
+      <div style="background:linear-gradient(155deg,#16395e,#102742);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(16,39,66,.16)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#9db8d6">Total de leads</div>
+        <div style="font-family:'Archivo';font-size:40px;font-weight:800;color:#fff;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">3.330</div>
+        <div style="font-size:12px;color:#8fa6c2;margin-top:9px">registros consolidados</div>
+      </div>
+      <!-- kpi card factory -->
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 20px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7d8a99">Leads de SP</div>
+        <div style="font-family:'Archivo';font-size:34px;font-weight:800;color:#16395e;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">97,9<span style="font-size:19px;color:#9aa7b5">%</span></div>
+        <div style="font-size:12px;color:#8593a3;margin-top:9px">estado de São Paulo</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 20px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7d8a99">DDD 11 · Grande SP</div>
+        <div style="font-family:'Archivo';font-size:34px;font-weight:800;color:#16395e;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">82,5<span style="font-size:19px;color:#9aa7b5">%</span></div>
+        <div style="font-size:12px;color:#8593a3;margin-top:9px">2.746 leads</div>
+      </div>
+      <div style="background:#fff;border:1px solid #f0d6b0;border-radius:14px;padding:20px 20px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#c07d20">Eixo Oeste RMSP</div>
+        <div style="font-family:'Archivo';font-size:34px;font-weight:800;color:#e0871c;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">34,8<span style="font-size:19px;color:#eab877">%</span></div>
+        <div style="font-size:12px;color:#8593a3;margin-top:9px">território prioritário</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 20px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#7d8a99">Sem cidade</div>
+        <div style="font-family:'Archivo';font-size:34px;font-weight:800;color:#16395e;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">23,6<span style="font-size:19px;color:#9aa7b5">%</span></div>
+        <div style="font-size:12px;color:#8593a3;margin-top:9px">787 leads · só DDD</div>
+      </div>
+    </div>
+
+    <!-- ROW 1: two donuts + insights -->
+    <div style="display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:16px;margin-bottom:20px">
+
+      <!-- DONUT 1: fontes -->
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 1</div>
+        <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Composição por fonte</div>
+        <div style="display:flex;align-items:center;gap:18px">
+          <div style="position:relative;width:148px;height:148px;border-radius:50%;flex-shrink:0;background:conic-gradient(#16395e 0 45.6%,#3a6ea5 45.6% 84.1%,#7ba3d0 84.1% 93%,#e0871c 93% 100%)">
+            <div style="position:absolute;inset:24px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <span style="font-family:'Archivo';font-size:24px;font-weight:800;color:#102742;line-height:1;font-variant-numeric:tabular-nums">3.330</span>
+              <span style="font-size:11px;color:#8593a3;margin-top:2px;letter-spacing:.04em">leads</span>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:11px;min-width:0">
+            <div style="display:flex;align-items:flex-start;gap:9px">
+              <span style="width:11px;height:11px;border-radius:3px;background:#16395e;flex-shrink:0;margin-top:3px"></span>
+              <div style="min-width:0;flex:1"><div style="font-size:12.5px;font-weight:600;color:#26384d;line-height:1.25">VOCÊ-VEREADOR</div><div style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">1.519 · 45,6%</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px">
+              <span style="width:11px;height:11px;border-radius:3px;background:#3a6ea5;flex-shrink:0;margin-top:3px"></span>
+              <div style="min-width:0;flex:1"><div style="font-size:12.5px;font-weight:600;color:#26384d;line-height:1.25">VOCÊ-VEREADOR-MAIO</div><div style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">1.281 · 38,5%</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px">
+              <span style="width:11px;height:11px;border-radius:3px;background:#7ba3d0;flex-shrink:0;margin-top:3px"></span>
+              <div style="min-width:0;flex:1"><div style="font-size:12.5px;font-weight:600;color:#26384d;line-height:1.25">ALTA PERFORMANCE GP</div><div style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">295 · 8,9%</div></div>
+            </div>
+            <div style="display:flex;align-items:flex-start;gap:9px">
+              <span style="width:11px;height:11px;border-radius:3px;background:#e0871c;flex-shrink:0;margin-top:3px"></span>
+              <div style="min-width:0;flex:1"><div style="font-size:12.5px;font-weight:600;color:#26384d;line-height:1.25">Evento Nov/2022</div><div style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">235 · 7,1%</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DONUT 4: macrorregião -->
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 4</div>
+        <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Por macrorregião</div>
+        <div style="display:flex;align-items:center;gap:18px">
+          <div style="position:relative;width:148px;height:148px;border-radius:50%;flex-shrink:0;background:conic-gradient(#16395e 0 98.3%,#9aa7b5 98.3% 99.2%,#3a6ea5 99.2% 99.6%,#7ba3d0 99.6% 99.9%,#e0871c 99.9% 100%)">
+            <div style="position:absolute;inset:24px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <span style="font-family:'Archivo';font-size:23px;font-weight:800;color:#102742;line-height:1;font-variant-numeric:tabular-nums">98,3%</span>
+              <span style="font-size:11px;color:#8593a3;margin-top:2px;letter-spacing:.04em">Sudeste</span>
+            </div>
+          </div>
+          <div style="flex:1;display:flex;flex-direction:column;gap:8px;min-width:0">
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#16395e;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Sudeste</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">3.272 · 98,3%</span></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#9aa7b5;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Sem DDD</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">30 · 0,9%</span></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#3a6ea5;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Nordeste</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">12 · 0,4%</span></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#7ba3d0;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Norte</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">9 · 0,3%</span></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#aec8e6;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Sul</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">5 · 0,2%</span></div>
+            <div style="display:flex;align-items:center;gap:9px"><span style="width:10px;height:10px;border-radius:3px;background:#e0871c;flex-shrink:0"></span><span style="font-size:12.5px;font-weight:600;color:#26384d;flex:1">Centro-Oeste</span><span style="font-size:12px;color:#8593a3;font-variant-numeric:tabular-nums">2 · 0,1%</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHTS -->
+      <div style="background:linear-gradient(160deg,#16395e,#0f2742);border-radius:14px;padding:22px 24px;box-shadow:0 6px 18px rgba(16,39,66,.18);display:flex;flex-direction:column">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0a04e;margin-bottom:16px">Principais insights</div>
+        <div style="display:flex;flex-direction:column;gap:15px;flex:1">
+          <div style="display:flex;gap:13px">
+            <span style="width:26px;height:26px;border-radius:8px;background:rgba(224,135,28,.2);color:#f0a94a;font-family:'Archivo';font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">1</span>
+            <p style="font-size:13.5px;line-height:1.5;color:#d6e1ee">Base <strong style="color:#fff">hiperconcentrada na Grande SP</strong>: 82,5% no DDD 11 e 97,9% no estado de São Paulo.</p>
+          </div>
+          <div style="display:flex;gap:13px">
+            <span style="width:26px;height:26px;border-radius:8px;background:rgba(224,135,28,.2);color:#f0a94a;font-family:'Archivo';font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">2</span>
+            <p style="font-size:13.5px;line-height:1.5;color:#d6e1ee">O <strong style="color:#fff">Eixo Oeste da RMSP</strong> (Barueri, Santana de Parnaíba, Osasco, Cajamar, Itapevi, Carapicuíba, Cotia, Jandira) responde por <strong style="color:#f0a94a">~35% da base</strong> — território prioritário.</p>
+          </div>
+          <div style="display:flex;gap:13px">
+            <span style="width:26px;height:26px;border-radius:8px;background:rgba(224,135,28,.2);color:#f0a94a;font-family:'Archivo';font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0">3</span>
+            <p style="font-size:13.5px;line-height:1.5;color:#d6e1ee"><strong style="color:#fff">23,6% sem cidade informada</strong>; nesses casos o DDD é a única referência — vale enriquecer o cadastro.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ROW 2: two bar charts -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+
+      <!-- BARS: DDD regions -->
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 2</div>
+        <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Leads por região do DDD</div>
+        <div style="display:flex;flex-direction:column;gap:9px">
+          <!-- row template: label / track / value -->
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">11 · Grande São Paulo</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:100%;background:linear-gradient(90deg,#e0871c,#eea14a);border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">2.746</strong> · 82,5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">19 · Campinas</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:6.8%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">186</strong> · 5,6%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">13 · Baixada Santista</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:3.9%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">106</strong> · 3,2%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">15 · Sorocaba</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:3.4%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">94</strong> · 2,8%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">16 · Ribeirão Preto</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:1.3%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">36</strong> · 1,1%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">12 · Vale do Paraíba</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:1.2%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">33</strong> · 1,0%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">14 · Bauru/Marília</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:0.9%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">24</strong> · 0,7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">17 · S.J. Rio Preto</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:0.7%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">18</strong> · 0,5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">18 · Pres. Prudente</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:0.6%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">17</strong> · 0,5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#8593a3;line-height:1.2;font-style:italic">Outros estados</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:1.5%;background:#aec0d2;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">40</strong> · 1,2%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#8593a3;line-height:1.2;font-style:italic">Sem DDD</span>
+            <div style="height:18px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:1.1%;background:#aec0d2;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">30</strong> · 0,9%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- BARS: top 12 cities -->
+      <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
+          <div>
+            <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 3</div>
+            <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742">Top 12 cidades</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:3px;background:#e0871c"></span><span style="font-size:11.5px;color:#8593a3;font-weight:500">Eixo Oeste da RMSP</span></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px">
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#3a4a5e;line-height:1.2">São Paulo</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:100%;background:#16395e;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">445</strong> · 13,4%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Santana de Parnaíba</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:65.4%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">291</strong> · 8,7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Barueri</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:64.7%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">288</strong> · 8,6%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Osasco</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:42.0%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">187</strong> · 5,6%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Cajamar</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:26.7%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">119</strong> · 3,6%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Itapevi</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:16.6%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">74</strong> · 2,2%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">Guarulhos</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:16.0%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">71</strong> · 2,1%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Carapicuíba</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:13.3%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">59</strong> · 1,8%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Cotia</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:12.4%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">55</strong> · 1,7%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">Embu das Artes</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:11.5%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">51</strong> · 1,5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:500;color:#3a4a5e;line-height:1.2">Campinas</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:11.2%;background:#3a6ea5;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#16395e;font-family:'Archivo'">50</strong> · 1,5%</span>
+          </div>
+          <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
+            <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">Jandira</span>
+            <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:9.2%;background:#e0871c;border-radius:5px"></div></div>
+            <span style="text-align:right;font-size:12px;color:#5d6b7e;font-variant-numeric:tabular-nums"><strong style="color:#e0871c;font-family:'Archivo'">41</strong> · 1,2%</span>
+          </div>
+        </div>
+        <div style="margin-top:15px;padding-top:13px;border-top:1px dashed #dde4ec;font-size:11.5px;color:#8593a3;line-height:1.45">Nota: <strong style="color:#5d6b7e">787 leads (23,6%)</strong> sem cidade informada não entram neste ranking.</div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer style="font-size:11.5px;color:#90a0b0;line-height:1.55;padding-top:6px;border-top:1px solid #dde4ec">
+      <strong style="color:#6b7889">Fontes:</strong> planilhas de conversão VOCÊ-VEREADOR (2), ALTA PERFORMANCE NA GESTÃO PÚBLICA e participantes do evento Nov/2022 (Sympla). Cidade do cadastro ou do endereço; região inferida pelo DDD. Contagem por registro (pode haver duplicatas entre fontes).
+    </footer>
+
+  </div>
+</div>
+</x-dc>
+</body>
+</html>
