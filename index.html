@@ -30,9 +30,13 @@
   }
   @media (max-width: 560px){
     .page{padding:16px 12px 16px !important}
-    .dwrap{flex-direction:column !important;align-items:flex-start !important;gap:16px !important}
+    .kpis,.row3,.row2{gap:12px !important}
+    .dwrap{flex-direction:column !important;align-items:center !important;gap:16px !important}
+    .dwrap > div:last-child{width:100% !important}
     .bars > div{grid-template-columns:1fr auto !important;row-gap:5px !important;height:auto !important}
     .bars > div > span:first-child{grid-column:1 / -1 !important}
+    .chart-hdr{flex-wrap:wrap !important;row-gap:8px !important}
+    .hero > div:nth-child(2){font-size:34px !important}
     .h1{font-size:22px !important}
   }
 </style>
@@ -50,7 +54,7 @@
         <h1 class="h1" style="font-family:'Archivo';font-size:30px;font-weight:800;letter-spacing:-.01em;color:#102742;line-height:1.12">Base de Leads — Análise Geográfica por Cidade e DDD</h1>
         <p style="font-size:15px;color:#5d6b7e;margin-top:9px;font-weight:500">4 fontes consolidadas · 3.330 leads · Junho/2026</p>
       </div>
-      <div style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0;padding-bottom:2px">
+      <div class="hdr-right" style="display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex-shrink:0;padding-bottom:2px">
         <div style="background:#102742;border-radius:9px;padding:11px 16px;display:flex;align-items:center;box-shadow:0 3px 10px rgba(16,39,66,.18)">
           <img src="assets/logo-360.png" alt="360" style="height:22px;display:block"/>
         </div>
@@ -62,9 +66,9 @@
     </header>
 
     <!-- KPI ROW -->
-    <div style="display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr;gap:16px;margin-bottom:20px">
+    <div class="kpis" style="display:grid;grid-template-columns:1.15fr 1fr 1fr 1fr 1fr;gap:16px;margin-bottom:20px">
       <!-- hero -->
-      <div style="background:linear-gradient(155deg,#16395e,#102742);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(16,39,66,.16)">
+      <div class="hero" style="background:linear-gradient(155deg,#16395e,#102742);border-radius:14px;padding:20px 22px;box-shadow:0 6px 18px rgba(16,39,66,.16)">
         <div style="font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:#9db8d6">Total de leads</div>
         <div style="font-family:'Archivo';font-size:40px;font-weight:800;color:#fff;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums">3.330</div>
         <div style="font-size:12px;color:#8fa6c2;margin-top:9px">registros consolidados</div>
@@ -93,13 +97,13 @@
     </div>
 
     <!-- ROW 1: two donuts + insights -->
-    <div style="display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:16px;margin-bottom:20px">
+    <div class="row3" style="display:grid;grid-template-columns:1fr 1fr 1.12fr;gap:16px;margin-bottom:20px">
 
       <!-- DONUT 1: fontes -->
       <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
         <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 1</div>
         <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Composição por fonte</div>
-        <div style="display:flex;align-items:center;gap:18px">
+        <div class="dwrap" style="display:flex;align-items:center;gap:18px">
           <div style="position:relative;width:148px;height:148px;border-radius:50%;flex-shrink:0;background:conic-gradient(#16395e 0 45.6%,#3a6ea5 45.6% 84.1%,#7ba3d0 84.1% 93%,#e0871c 93% 100%)">
             <div style="position:absolute;inset:24px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
               <span style="font-family:'Archivo';font-size:24px;font-weight:800;color:#102742;line-height:1;font-variant-numeric:tabular-nums">3.330</span>
@@ -131,7 +135,7 @@
       <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
         <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 4</div>
         <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Por macrorregião</div>
-        <div style="display:flex;align-items:center;gap:18px">
+        <div class="dwrap" style="display:flex;align-items:center;gap:18px">
           <div style="position:relative;width:148px;height:148px;border-radius:50%;flex-shrink:0;background:conic-gradient(#16395e 0 98.3%,#9aa7b5 98.3% 99.2%,#3a6ea5 99.2% 99.6%,#7ba3d0 99.6% 99.9%,#e0871c 99.9% 100%)">
             <div style="position:absolute;inset:24px;background:#fff;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center">
               <span style="font-family:'Archivo';font-size:23px;font-weight:800;color:#102742;line-height:1;font-variant-numeric:tabular-nums">98,3%</span>
@@ -170,13 +174,13 @@
     </div>
 
     <!-- ROW 2: two bar charts -->
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
+    <div class="row2" style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
 
       <!-- BARS: DDD regions -->
       <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
         <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 2</div>
         <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742;margin-bottom:18px">Leads por região do DDD</div>
-        <div style="display:flex;flex-direction:column;gap:9px">
+        <div class="bars" style="display:flex;flex-direction:column;gap:9px">
           <!-- row template: label / track / value -->
           <div style="display:grid;grid-template-columns:158px 1fr 96px;align-items:center;gap:12px">
             <span style="font-size:12.5px;font-weight:600;color:#102742;line-height:1.2">11 · Grande São Paulo</span>
@@ -238,14 +242,14 @@
 
       <!-- BARS: top 12 cities -->
       <div style="background:#fff;border:1px solid #e3e9f0;border-radius:14px;padding:20px 22px;box-shadow:0 1px 2px rgba(16,39,66,.04)">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
+        <div class="chart-hdr" style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px">
           <div>
             <div style="font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#e0871c;margin-bottom:3px">Gráfico 3</div>
             <div style="font-family:'Archivo';font-size:16px;font-weight:700;color:#102742">Top 12 cidades</div>
           </div>
           <div style="display:flex;align-items:center;gap:7px"><span style="width:10px;height:10px;border-radius:3px;background:#e0871c"></span><span style="font-size:11.5px;color:#8593a3;font-weight:500">Eixo Oeste da RMSP</span></div>
         </div>
-        <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="bars" style="display:flex;flex-direction:column;gap:8px">
           <div style="display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:12px">
             <span style="font-size:12.5px;font-weight:600;color:#3a4a5e;line-height:1.2">São Paulo</span>
             <div style="height:17px;background:#eef2f7;border-radius:5px;overflow:hidden"><div class="barfill" style="height:100%;width:100%;background:#16395e;border-radius:5px"></div></div>
